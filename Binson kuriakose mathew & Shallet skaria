@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Binson & Shallet — Wedding Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #14284b;
+      --maroon: #6e1423;
+      --gold: #b88a3b;
+      --cream: #fbf7ef;
+      --text: #2c241e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--navy);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      line-height: 1.6;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .card {
+      max-width: 540px;
+      width: 100%;
+      background: var(--cream);
+      border: 8px solid var(--maroon);
+      outline: 3px solid var(--gold);
+      outline-offset: -12px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+      border-radius: 4px;
+    }
+    .sub-top {
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      color: #4a3f35;
+      margin-bottom: 12px;
+    }
+    .names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.1rem;
+      color: var(--gold);
+      line-height: 1.15;
+      margin: 10px 0;
+    }
+    .amp {
+      font-size: 2.1rem;
+      display: block;
+      margin: 4px 0;
+    }
+    .parents {
+      font-size: 0.98rem;
+      color: #4a3f35;
+      margin: 14px 0;
+      padding: 12px;
+      background: rgba(184, 138, 59, 0.08);
+      border-top: 1px solid rgba(184, 138, 59, 0.35);
+      border-bottom: 1px solid rgba(184, 138, 59, 0.35);
+    }
+    .parents strong { color: var(--maroon); }
+    .divider {
+      color: var(--gold);
+      font-size: 1.3rem;
+      margin: 18px 0;
+      letter-spacing: 6px;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--maroon);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .date-highlight {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .event-box {
+      margin: 18px 0;
+      padding: 14px;
+      border: 1px solid rgba(184, 138, 59, 0.4);
+      border-radius: 6px;
+      background: #fffdf9;
+    }
+    .event-box h3 {
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 9px 18px;
+      background: var(--maroon);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .time-box {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+    }
+    .time-box span {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #f3d28f;
+    }
+    .time-box small {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    /* Music Button */
+    .music-bar {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 999;
+    }
+    .music-btn {
+      background: var(--maroon);
+      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 30px;
+      padding: 10px 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    }
+    /* RSVP Form */
+    .rsvp-box {
+      text-align: left;
+      margin-top: 18px;
+      padding: 16px;
+      background: #fffdf9;
+      border: 1px solid rgba(184, 138, 59, 0.45);
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+    }
+    .rsvp-box label {
+      display: block;
+      font-weight: 600;
+      margin: 10px 0 4px;
+      color: var(--navy);
+    }
+    .rsvp-box input, .rsvp-box select {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid #cbb692;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .poll-summary {
+      margin-top: 12px;
+      padding: 10px;
+      background: rgba(20, 40, 75, 0.06);
+      border-radius: 4px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--navy);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music (Upload your song as song.mp3 in the same GitHub folder) -->
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+  <div class="music-bar">
+    <button class="music-btn" id="musicToggle" onclick="toggleMusic()">🎵 Play Music</button>
+  </div>
+
+  <main class="card">
+    <p class="sub-top">Together with their families<br>We invite you to celebrate the wedding of</p>
+
+    <h1 class="names">
+      Binson Kuriakose Mathew
+      <span class="amp">&amp;</span>
+      Shallet Skaria
+    </h1>
+
+    <div class="parents">
+      <p><strong>Groom:</strong> S/o Mathew Kunjappy &amp; Binu Mathew<br>Edassaril House, South Monkuzhy, Kayamkulam</p>
+      <p style="margin-top:8px;"><strong>Bride:</strong> D/o Skaria Kuruvilla &amp; Annamma Skaria<br>Rose Villa, Karimulackal</p>
+    </div>
+
+    <div class="divider">✦ ✦ ✦</div>
+
+    <div class="section-title">Countdown to the Big Day</div>
+    <div class="date-highlight">Monday, April 12, 2027 • 10:30 AM</div>
+
+    <div class="countdown" id="countdown">
+      <div class="time-box"><span id="days">00</span><small>Days</small></div>
+      <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+      <div class="time-box"><span id="mins">00</span><small>Mins</small></div>
+      <div class="time-box"><span id="secs">00</span><small>Secs</small></div>
+    </div>
+
+    <div class="event-box">
+      <div class="section-title">Holy Matrimony • 10:30 AM</div>
+      <h3>St. George Orthodox Church</h3>
+      <p>South Monkuzhy</p>
+      <a class="btn" href="https://maps.app.goo.gl/piPNtGBv377uT71V9?g_st=ic" target="_blank" rel="noopener">📍 Church Location</a>
+    </div>
+
+    <div class="event-box">
+      <div class="section-title">Wedding Reception</div>
+      <h3>Mikas Convention Centre</h3>
+      <p>Join us for lunch and celebration</p>
+      <a class="btn btn-gold" href="https://maps.app.goo.gl/hv5yzbDPKV1NwJgy9?g_st=ic" target="_blank" rel="noopener">📍 Reception Location</a>
+    </div>
+
+    <div class="divider">✦ ✦ ✦</div>
+
+    <!-- RSVP & Guest Counter Poll -->
+    <div class="section-title">Will You Be Joining Us?</div>
+    <div class="rsvp-box">
+      <form id="rsvpForm" onsubmit="submitRSVP(event)">
+        <label for="guestName">Your Full Name</label>
+        <input type="text" id="guestName" required placeholder="Enter your name" />
+
+        <label for="attending">Attendance</label>
+        <select id="attending" onchange="toggleGuestCount()">
+          <option value="Yes">Joyfully Coming</option>
+          <option value="No">Regretfully Unable to Attend</option>
+        </select>
+
+        <div id="countWrap">
+          <label for="guestCount">Number of People Coming (Including You)</label>
+          <input type="number" id="guestCount" min="1" max="15" value="1" required />
+        </div>
+
+        <button type="submit" class="btn" style="width:100%; margin-top:14px;">Submit Response</button>
+      </form>
+      <div class="poll-summary" id="pollStatus">Confirm your presence &amp; headcount above</div>
+    </div>
+
+    <p style="margin-top:22px; font-style:italic; color:#5a4d41;">Save the Date • Bless the Couple</p>
+  </main>
+
+  <script>
+    // 1. Live Countdown Timer
+    const weddingDate = new Date("April 12, 2027 10:30:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = weddingDate - now;
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML = "<p style='grid-column:1/-1;font-weight:bold;'>Today is the Wedding Day!</p>";
+        return;
+      }
+      document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById("mins").innerText = Math.floor((diff / 1000 / 60) % 60);
+      document.getElementById("secs").innerText = Math.floor((diff / 1000) % 60);
+    }, 1000);
+
+    // 2. Background Music Control (Starts on button tap or first screen tap)
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicToggle");
+    let isPlaying = false;
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        musicBtn.innerText = "🎵 Play Music";
+      } else {
+        music.play();
+        musicBtn.innerText = "⏸ Pause Music";
+      }
+      isPlaying = !isPlaying;
+    }
+
+    document.body.addEventListener("click", function autoStart(e) {
+      if (!isPlaying && e.target.id !== "musicToggle") {
+        music.play().then(() => {
+          isPlaying = true;
+          musicBtn.innerText = "⏸ Pause Music";
+        }).catch(() => {});
+      }
+      document.body.removeEventListener("click", autoStart);
+    });
+
+    // 3. RSVP Form Handler
+    function toggleGuestCount() {
+      const val = document.getElementById("attending").value;
+      document.getElementById("countWrap").style.display = val === "Yes" ? "block" : "none";
+    }
+
+    // Paste your Google Apps Script Web App URL below to collect all guest counts in Google Sheets
+    const GOOGLE_SCRIPT_URL = "";
+
+    function submitRSVP(e) {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const attending = document.getElementById("attending").value;
+      const count = attending === "Yes" ? parseInt(document.getElementById("guestCount").value, 10) : 0;
+
+      if (GOOGLE_SCRIPT_URL) {
+        fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: JSON.stringify({ name, attending, count })
+        });
+      }
+
+      document.getElementById("pollStatus").innerText =
+        attending === "Yes"
+          ? `Thank you, ${name}! Recorded ${count} guest(s) attending.`
+          : `Thank you for letting us know, ${name}. We will miss you!`;
+      document.getElementById("rsvpForm").reset();
+      toggleGuestCount();
+    }
+  </script>
+</body>
+</html>
